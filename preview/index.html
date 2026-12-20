@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Zero-dependency, strict-CSP CSS design system (giga-site / send / txt style) with Light/Dark and JA/EN preview."
+    />
+    <title>kan.ui — デザインシステム見本</title>
+    <link rel="stylesheet" href="/css/kan-ui.css" />
+    <link rel="stylesheet" href="/preview/preview.css" />
+    <script type="module" src="/preview/preview.js"></script>
+  </head>
+  <body>
+    <aside class="kan-announce" aria-label="お知らせ" data-i18n-aria="announceAria">
+      <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span data-i18n="announceText">ゼロ依存・厳格 CSP / Trusted Types 準拠。send.2-38.com と giga-site.com の共通デザインシステム。</span>
+    </aside>
+
+    <header class="kan-header">
+      <div class="kan-header-inner">
+        <a class="kan-wordmark" href="#top" aria-label="kan.ui トップへ" data-i18n-aria="homeAria">
+          <span class="kan-logo-tile" aria-hidden="true">
+            <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="4" y="4" width="7" height="7" rx="1.5" />
+              <rect x="13" y="4" width="7" height="7" rx="1.5" />
+              <rect x="4" y="13" width="7" height="7" rx="1.5" />
+              <rect x="13" y="13" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span>kan<span class="kan-brand-dot">.</span>ui</span>
+        </a>
+
+        <div class="kan-header-actions preview-controls">
+          <div class="kan-lang-switch" role="group" aria-label="表示言語" data-i18n-aria="langGroupAria">
+            <button id="lang-ja" class="kan-lang-btn" type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+            <button id="lang-en" class="kan-lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="kan-segment" role="group" aria-label="カラーテーマ" data-i18n-aria="themeGroupAria">
+            <button id="theme-light" class="kan-segment-btn" type="button" data-theme-btn="light" aria-pressed="true" data-i18n="themeLight">Light</button>
+            <button id="theme-dark" class="kan-segment-btn" type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="kan-container-lg preview-main">
+      <!-- Hero -->
+      <section class="kan-hero" aria-labelledby="hero-title">
+        <span class="kan-eyebrow" data-i18n="heroEyebrow">Shadcn 構造 × Bootstrap 2 光沢 × txt ブルー</span>
+        <div>
+          <h1 id="hero-title" class="kan-hero-title kan-hero-shimmer" data-i18n="heroTitle">やわらかな光沢、迷わない構造。</h1>
+        </div>
+        <p class="kan-hero-lead" data-i18n="heroLead">
+          外部フォント・CDN・JS フレームワーク不要。インライン style ゼロで、厳格 CSP と Trusted Types 環境のままライト／ダーク両対応の UI を組めます。
+        </p>
+        <div class="kan-hero-actions">
+          <a class="kan-btn kan-btn-primary kan-btn-lg" href="#components" data-i18n="heroPrimaryCta">コンポーネントを見る</a>
+          <a class="kan-btn kan-btn-secondary kan-btn-lg" href="#screens" data-i18n="heroSecondaryCta">実画面のミニ見本</a>
+        </div>
+      </section>
+
+      <!-- Section 1: Tokens & Gloss -->
+      <section id="tokens" class="preview-section" aria-labelledby="tokens-heading">
+        <div class="preview-section-head">
+          <h2 id="tokens-heading" data-i18n="tokensHeading">カラーと質感トークン</h2>
+          <p data-i18n="tokensDesc">青は WCAG AA を満たす 3 段構成（非文字印・文字・光沢塗り）。塗りは background-color、光沢は background-image に分離します。</p>
+        </div>
+
+        <div class="kan-stack-lg">
+          <div class="preview-swatches">
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-ground"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Ground</span>
+                <span class="preview-swatch-token">--kan-ground</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-surface"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Surface</span>
+                <span class="preview-swatch-token">--kan-surface</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-ink"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Ink</span>
+                <span class="preview-swatch-token">--kan-ink</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-muted"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Muted</span>
+                <span class="preview-swatch-token">--kan-muted</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-brand"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Brand (mark)</span>
+                <span class="preview-swatch-token">--kan-brand</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-accent"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Accent (text)</span>
+                <span class="preview-swatch-token">--kan-accent</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-accent-fill"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Accent Fill</span>
+                <span class="preview-swatch-token">--kan-accent-fill</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-success"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Success</span>
+                <span class="preview-swatch-token">--kan-success</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-caution"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Caution</span>
+                <span class="preview-swatch-token">--kan-caution</span>
+              </div>
+            </div>
+            <div class="preview-swatch">
+              <div class="preview-chip preview-chip-danger"></div>
+              <div class="preview-swatch-meta">
+                <span class="preview-swatch-name">Danger</span>
+                <span class="preview-swatch-token">--kan-danger</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kan-grid-3">
+            <div class="kan-card kan-card-pad preview-surface-tile">
+              <strong data-i18n="elevCardTitle">カード（浮かせる）</strong>
+              <p class="kan-fine-print" data-i18n="elevCardDesc">上端 1px ハイライトと低く柔らかい影。主要な操作領域に使います。</p>
+            </div>
+            <div class="kan-panel preview-surface-tile">
+              <strong data-i18n="elevPanelTitle">サブパネル（整える）</strong>
+              <p class="kan-fine-print" data-i18n="elevPanelDesc">繊細なベベルと境界線。ファイル行やメタデータのまとまり向け。</p>
+            </div>
+            <div class="kan-well preview-surface-tile">
+              <strong data-i18n="elevWellTitle">ウェル（へこませる）</strong>
+              <p class="kan-fine-print" data-i18n="elevWellDesc">内向きの柔らかい影（--kan-inset-well）。控え・補助情報・コード枠に。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Component Catalog -->
+      <section id="components" class="preview-section" aria-labelledby="components-heading">
+        <div class="preview-section-head">
+          <h2 id="components-heading" data-i18n="componentsHeading">コンポーネント一覧</h2>
+          <p data-i18n="componentsDesc">すべての部品をネイティブ HTML と純粋な CSS で構成しています。</p>
+        </div>
+
+        <div class="preview-demo-grid">
+          <!-- Buttons -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compButtons">ボタン</h3>
+              <span class="kan-badge kan-badge-info">4 variants</span>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-row">
+                <button class="kan-btn kan-btn-primary" type="button" data-toast-trigger="primary" data-i18n="btnPrimary">主要アクション</button>
+                <button class="kan-btn kan-btn-secondary" type="button" data-toast-trigger="secondary" data-i18n="btnSecondary">副次ボタン</button>
+                <button class="kan-btn kan-btn-ghost" type="button" data-toast-trigger="ghost" data-i18n="btnGhost">ゴースト</button>
+                <button class="kan-btn kan-btn-danger" type="button" data-toast-trigger="danger" data-i18n="btnDanger">取り消す</button>
+              </div>
+              <div class="kan-row">
+                <button class="kan-btn kan-btn-primary kan-btn-sm" type="button" data-i18n="btnSmall">小 (sm)</button>
+                <button class="kan-btn kan-btn-danger-solid kan-btn-sm" type="button" data-i18n="btnDangerSolid">削除を確定</button>
+                <button class="kan-btn kan-btn-secondary kan-btn-sm" type="button" disabled data-i18n="btnDisabled">無効状態</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Badges & Status Chips -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compBadges">バッジ・ステータスチップ</h3>
+              <span class="kan-badge">Pills</span>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-row">
+                <span class="kan-badge" data-i18n="badgeNeutral">標準</span>
+                <span class="kan-badge kan-badge-info" data-i18n="badgeInfo">暗号化済み</span>
+                <span class="kan-badge kan-badge-success" data-i18n="badgeSuccess">検証済み</span>
+                <span class="kan-badge kan-badge-warning" data-i18n="badgeWarning">1回閲覧</span>
+                <span class="kan-badge kan-badge-danger" data-i18n="badgeDanger">失効</span>
+              </div>
+              <div class="kan-row">
+                <span class="kan-status-chip" data-state="ready" data-i18n="chipReady">公開中</span>
+                <span class="kan-status-chip" data-state="pending" data-i18n="chipPending">同期中</span>
+                <span class="kan-status-chip" data-state="warning" data-i18n="chipWarning">期限間近</span>
+                <span class="kan-status-chip" data-state="danger" data-i18n="chipDanger">停止済み</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Form Controls -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compForms">入力欄・セレクト・トグル</h3>
+              <span class="kan-badge">16px safe</span>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-field">
+                <label class="kan-label" for="demo-title" data-i18n="fieldTitleLabel">タイトル</label>
+                <input id="demo-title" class="kan-input" type="text" placeholder="プロジェクト名を入力" data-i18n-placeholder="fieldTitlePlaceholder" />
+              </div>
+              <div class="kan-field">
+                <label class="kan-label" for="demo-select" data-i18n="fieldSelectLabel">保持期間</label>
+                <span class="kan-select-wrap">
+                  <select id="demo-select" class="kan-select">
+                    <option value="3600" data-i18n="opt1h">1時間</option>
+                    <option value="86400" selected data-i18n="opt24h">24時間</option>
+                    <option value="604800" data-i18n="opt7d">7日</option>
+                  </select>
+                </span>
+              </div>
+              <label class="kan-check">
+                <input type="checkbox" checked />
+                <span class="kan-check-copy">
+                  <span class="kan-check-title" data-i18n="checkBurnTitle">1回閲覧で自動削除</span>
+                  <span class="kan-fine-print" data-i18n="checkBurnDesc">最初のダウンロード直後にサーバーから破棄します。</span>
+                </span>
+              </label>
+              <label class="kan-switch-row">
+                <span class="kan-check-copy">
+                  <span class="kan-check-title" data-i18n="switchPasskeyTitle">パスキー署名を要求</span>
+                  <span class="kan-fine-print" data-i18n="switchPasskeyDesc">WebAuthn で送信者の一致を検証します。</span>
+                </span>
+                <input id="demo-switch" class="kan-switch" type="checkbox" role="switch" aria-checked="true" checked />
+              </label>
+            </div>
+          </article>
+
+          <!-- Tabs & Dropzone -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compTabsDrop">タブ切替・ドロップゾーン</h3>
+              <span class="kan-badge kan-badge-info">Interactive</span>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-tabs" role="tablist" aria-label="入力方式" data-tab-group="catalog" data-i18n-aria="catalogTabsAria">
+                <button id="cat-tab-drop" class="kan-tab" type="button" role="tab" aria-selected="true" aria-controls="cat-panel-drop" tabindex="0" data-i18n="tabDrop">ファイル</button>
+                <button id="cat-tab-note" class="kan-tab" type="button" role="tab" aria-selected="false" aria-controls="cat-panel-note" tabindex="-1" data-i18n="tabNote">文章</button>
+              </div>
+
+              <div id="cat-panel-drop" class="kan-tabpanel kan-stack" role="tabpanel" aria-labelledby="cat-tab-drop">
+                <div id="catalog-dropzone" class="kan-dropzone">
+                  <span class="kan-drop-tile" aria-hidden="true">
+                    <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M12 12v9" />
+                      <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2" />
+                      <path d="m16 16-4-4-4 4" />
+                    </svg>
+                  </span>
+                  <p class="kan-drop-title" data-i18n="dropTitle">ファイルをドロップ</p>
+                  <p class="kan-drop-subtitle">
+                    <span data-i18n="dropOr">または </span>
+                    <button id="catalog-drag-toggle" class="kan-text-btn" type="button" data-i18n="dropPick">ドラッグ状態を切替</button>
+                  </p>
+                  <p class="kan-fine-print" data-i18n="dropLimit">1個・10 GB まで</p>
+                </div>
+              </div>
+
+              <div id="cat-panel-note" class="kan-tabpanel kan-stack" role="tabpanel" aria-labelledby="cat-tab-note" hidden>
+                <div class="kan-field">
+                  <label class="kan-label" for="catalog-textarea" data-i18n="noteLabel">送信する文章</label>
+                  <textarea id="catalog-textarea" class="kan-textarea" placeholder="ここにテキストを貼り付け..." data-i18n-placeholder="notePlaceholder"></textarea>
+                  <p id="catalog-counter" class="preview-text-counter">0 / 100 MB</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Alerts & Progress -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compAlertsProgress">アラート・プログレス・トースト</h3>
+              <button id="toast-demo-btn" class="kan-btn kan-btn-secondary kan-btn-sm" type="button" data-i18n="btnShowToast">トースト表示</button>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-alert kan-alert-info" role="status">
+                <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v5m0-8v.1" />
+                </svg>
+                <div class="kan-alert-body">
+                  <div class="kan-alert-title" data-i18n="alertInfoTitle">端末内で暗号化</div>
+                  <p data-i18n="alertInfoBody">復号鍵は URL の # 以降のみに保持され、サーバーへ送信されません。</p>
+                </div>
+              </div>
+
+              <div class="kan-alert kan-alert-success" role="status">
+                <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="m20 6-11 11-5-5" />
+                </svg>
+                <div class="kan-alert-body">
+                  <div class="kan-alert-title" data-i18n="alertSuccessTitle">署名の一致を確認</div>
+                  <p data-i18n="alertSuccessBody">公式リリースのビルドマニフェストと一致しています。</p>
+                </div>
+              </div>
+
+              <div class="kan-alert kan-alert-warning" role="status">
+                <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 9v4m0 4h.01" />
+                  <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                </svg>
+                <div class="kan-alert-body">
+                  <div class="kan-alert-title" data-i18n="alertWarningTitle">管理リンクは共有しないでください</div>
+                  <p data-i18n="alertWarningBody">管理リンクを持つ人はいつでも公開を取り消せます。</p>
+                </div>
+              </div>
+
+              <div class="kan-status-box" data-state="pending">
+                <div class="preview-progress-head">
+                  <span class="kan-row">
+                    <span class="kan-spinner" aria-hidden="true"></span>
+                    <span data-i18n="progressLabel">暗号化チャンクを送信中</span>
+                  </span>
+                  <span id="progress-value-label" class="kan-mono">64%</span>
+                </div>
+                <progress id="demo-progress" class="kan-progress" value="64" max="100" aria-label="処理の進捗" data-i18n-aria="progressAria"></progress>
+                <div class="kan-row preview-progress-actions">
+                  <button class="kan-btn kan-btn-ghost kan-btn-sm" type="button" data-progress-step="25">25%</button>
+                  <button class="kan-btn kan-btn-ghost kan-btn-sm" type="button" data-progress-step="64">64%</button>
+                  <button class="kan-btn kan-btn-ghost kan-btn-sm" type="button" data-progress-step="100">100%</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Copyable Link & Code Box + Dialog -->
+          <article class="kan-card">
+            <div class="kan-card-head">
+              <h3 data-i18n="compCopyDialog">コピー枠・コード・確認ダイアログ</h3>
+              <span class="kan-badge">Native dialog</span>
+            </div>
+            <div class="kan-card-body kan-stack">
+              <div class="kan-field">
+                <label class="kan-label" for="copy-share-url">
+                  <span data-i18n="shareUrlLabel">共有リンク</span>
+                  <span class="kan-badge kan-badge-info" data-i18n="shareUrlBadge">受取人へ渡す</span>
+                </label>
+                <div class="kan-copy-row">
+                  <input id="copy-share-url" class="kan-copy-input" type="text" readonly value="https://send.2-38.com/t/9f3c2a#k=7b4e8d1a9c" />
+                  <button id="copy-url-btn" class="kan-btn kan-btn-primary" type="button" data-copy-target="copy-share-url" data-i18n="btnCopy">コピー</button>
+                </div>
+              </div>
+
+              <div class="kan-code-box">
+                <div class="kan-code-head">
+                  <span>CSS import</span>
+                  <button id="copy-code-btn" class="kan-btn kan-btn-secondary kan-btn-sm" type="button" data-copy-target="install-snippet" data-i18n="btnCopy">コピー</button>
+                </div>
+                <pre id="install-snippet" class="kan-code-pre"><code>&lt;link rel="stylesheet" href="/css/kan-ui.css" /&gt;</code></pre>
+              </div>
+
+              <div class="kan-row-between">
+                <span class="kan-fine-print" data-i18n="dialogHint">破壊的操作はネイティブ &lt;dialog&gt; で確認します。</span>
+                <button id="open-confirm-dialog" class="kan-btn kan-btn-danger" type="button" data-i18n="btnOpenDialog">確認ダイアログを開く</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Realistic Mini-Screens -->
+      <section id="screens" class="preview-section" aria-labelledby="screens-heading">
+        <div class="preview-section-head">
+          <h2 id="screens-heading" data-i18n="screensHeading">実画面のミニ見本（3パターン）</h2>
+          <p data-i18n="screensDesc">フォーム送信型・ストリーム投稿型・設定ダイアログ型のレイアウト例です。</p>
+        </div>
+
+        <div class="kan-stack-lg">
+          <!-- Pattern 1: Form Submit (send style) -->
+          <article class="kan-card kan-card-pad kan-stack" aria-labelledby="screen-form-title">
+            <div class="kan-heading-row">
+              <span class="kan-heading-tile" aria-hidden="true">
+                <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </span>
+              <div>
+                <h3 id="screen-form-title" data-i18n="screenFormTitle">1. フォーム送信型（send スタイル）</h3>
+                <p class="kan-fine-print" data-i18n="screenFormDesc">単一目的のフォーム送信・暗号化共有向けの集中レイアウト。</p>
+              </div>
+            </div>
+
+            <form id="mini-send-form" class="kan-stack" novalidate>
+              <div class="kan-file-item">
+                <span class="kan-file-glyph" aria-hidden="true">
+                  <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                  </svg>
+                </span>
+                <div class="kan-file-meta">
+                  <div class="kan-file-name">quarterly-report-2026.pdf</div>
+                  <div class="kan-fine-print kan-mono">14.8 MB · SHA-256 verified</div>
+                </div>
+                <span class="kan-badge kan-badge-success" data-i18n="readyBadge">準備完了</span>
+              </div>
+
+              <div class="preview-option-row">
+                <div>
+                  <label class="kan-label" for="mini-expiry" data-i18n="miniExpiryLabel">有効期限</label>
+                  <p class="kan-fine-print" data-i18n="miniExpiryHint">期限後は自動的に取得できなくなります。</p>
+                </div>
+                <span class="kan-select-wrap preview-option-select">
+                  <select id="mini-expiry" class="kan-select">
+                    <option value="3600" data-i18n="opt1h">1時間</option>
+                    <option value="86400" selected data-i18n="opt24h">24時間</option>
+                    <option value="604800" data-i18n="opt7d">7日</option>
+                  </select>
+                </span>
+              </div>
+
+              <button id="mini-send-submit" class="kan-btn kan-btn-primary kan-btn-lg kan-btn-block" type="submit" data-i18n="miniSendBtn">共有リンクをつくる</button>
+
+              <div id="mini-send-result" class="kan-well kan-stack-sm" hidden>
+                <span class="kan-badge kan-badge-success" data-i18n="miniSendDone">リンクを作成しました</span>
+                <div class="kan-copy-row">
+                  <input id="mini-result-url" class="kan-copy-input" type="text" readonly value="https://send.2-38.com/t/demo42#k=a1b2c3d4" />
+                  <button class="kan-btn kan-btn-primary" type="button" data-copy-target="mini-result-url" data-i18n="btnCopy">コピー</button>
+                </div>
+              </div>
+            </form>
+          </article>
+
+          <div class="preview-demo-grid">
+            <!-- Pattern 2: Stream Post -->
+            <article class="kan-card" aria-labelledby="screen-stream-title">
+              <div class="kan-card-head">
+                <h3 id="screen-stream-title" data-i18n="screenStreamTitle">2. ストリーム投稿型</h3>
+                <div class="kan-segment" role="group" aria-label="投稿フィルタ" data-i18n-aria="streamFilterAria">
+                  <button class="kan-segment-btn" type="button" data-stream-filter="all" aria-pressed="true" data-i18n="filterAll">すべて</button>
+                  <button class="kan-segment-btn" type="button" data-stream-filter="ready" aria-pressed="false" data-i18n="filterReady">公開</button>
+                </div>
+              </div>
+              <div class="kan-card-body kan-stack">
+                <form id="stream-form" class="kan-stack-sm" novalidate>
+                  <label class="kan-sr-only" for="stream-input" data-i18n="streamInputLabel">メモを投稿</label>
+                  <textarea id="stream-input" class="kan-textarea" rows="3" placeholder="短いログやメモを投稿..." data-i18n-placeholder="streamPlaceholder"></textarea>
+                  <div class="kan-row-between">
+                    <span class="kan-fine-print" data-i18n="streamHint">Trusted Types 準拠で DOM に追加されます。</span>
+                    <button id="stream-submit" class="kan-btn kan-btn-primary kan-btn-sm" type="submit" data-i18n="btnPost">投稿する</button>
+                  </div>
+                </form>
+
+                <div id="stream-list" class="preview-stream-list">
+                  <div class="kan-panel preview-stream-entry" data-entry-state="ready">
+                    <div class="kan-row-between">
+                      <span class="kan-status-chip" data-state="ready" data-i18n="chipReady">公開中</span>
+                      <span class="kan-fine-print kan-mono">12:04</span>
+                    </div>
+                    <p data-i18n="streamSample1">send.2-38.com と同じ青 3 段トークンで、ライト・ダーク両方の AA コントラストを確認しました。</p>
+                  </div>
+                  <div class="kan-panel preview-stream-entry" data-entry-state="pending">
+                    <div class="kan-row-between">
+                      <span class="kan-status-chip" data-state="pending" data-i18n="chipPending">同期中</span>
+                      <span class="kan-fine-print kan-mono">11:48</span>
+                    </div>
+                    <p data-i18n="streamSample2">375px モバイル幅での横はみ出し 0px と厳格 CSP 違反 0 件を Playwright で自動検証。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pattern 3: Settings Dialog -->
+            <article class="kan-card" aria-labelledby="screen-settings-title">
+              <div class="kan-card-head">
+                <h3 id="screen-settings-title" data-i18n="screenSettingsTitle">3. 設定ダイアログ型</h3>
+                <span class="kan-badge kan-badge-info">giga / txt</span>
+              </div>
+              <div class="kan-card-body kan-stack">
+                <dl class="kan-kv-list">
+                  <div class="kan-kv-row">
+                    <dt data-i18n="kvOrigin">配信オリジン</dt>
+                    <dd>send.2-38.com</dd>
+                  </div>
+                  <div class="kan-kv-row">
+                    <dt data-i18n="kvPolicy">CSP ポリシー</dt>
+                    <dd>style-src 'self'</dd>
+                  </div>
+                  <div class="kan-kv-row">
+                    <dt data-i18n="kvState">ステータス</dt>
+                    <dd><span class="kan-status-chip" data-state="ready" data-i18n="chipReady">公開中</span></dd>
+                  </div>
+                </dl>
+
+                <label class="kan-switch-row">
+                  <span class="kan-check-copy">
+                    <span class="kan-check-title" data-i18n="settingAutoLockTitle">非操作ロック</span>
+                    <span class="kan-fine-print" data-i18n="settingAutoLockDesc">15 分後に端末メモリから鍵を消去します。</span>
+                  </span>
+                  <input class="kan-switch" type="checkbox" role="switch" aria-checked="true" checked />
+                </label>
+
+                <div class="preview-danger-zone kan-row-between">
+                  <div>
+                    <div class="preview-danger-title" data-i18n="dangerZoneTitle">公開リンクを取り消す</div>
+                    <div class="preview-danger-desc" data-i18n="dangerZoneDesc">取り消し後は即座にダウンロード不可になります。</div>
+                  </div>
+                  <button id="settings-revoke-btn" class="kan-btn kan-btn-danger kan-btn-sm" type="button" data-i18n="btnRevoke">取り消す</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Security / CSP Note -->
+      <section class="preview-section" aria-label="設計メモ">
+        <details class="kan-details">
+          <summary>
+            <span data-i18n="detailsSummary">厳格 CSP・Trusted Types とアクセシビリティ設計について</span>
+            <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="kan-details-body kan-stack-sm">
+            <p data-i18n="detailsBody1">この見本ページ自体が default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; require-trusted-types-for 'script' の厳格 CSP 下で動作します。</p>
+            <p data-i18n="detailsBody2">外部フォント・CDN・CSS url()・インライン style・innerHTML を一切使用せず、キーボード操作・強制カラー・prefers-reduced-motion に対応しています。</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="kan-footer">
+      <div class="kan-footer-inner">
+        <span class="kan-footer-signature">
+          kan<span class="kan-brand-dot">.</span>ui
+          <span class="kan-footer-tagline" data-i18n="footerTagline">やわらかな光沢、迷わない構造。</span>
+        </span>
+        <nav class="kan-footer-links" aria-label="関連リンク" data-i18n-aria="footerLinksAria">
+          <a href="#tokens" data-i18n="navTokens">トークン</a>
+          <a href="#components" data-i18n="navComponents">コンポーネント</a>
+          <a href="#screens" data-i18n="navScreens">実画面見本</a>
+          <a href="https://github.com/kandotrun/ui" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Native Confirmation Dialog -->
+    <dialog id="confirm-dialog" class="kan-dialog" aria-labelledby="confirm-dialog-title">
+      <div class="kan-dialog-head">
+        <h3 id="confirm-dialog-title" class="kan-dialog-title" data-i18n="dialogTitle">この共有リンクを取り消しますか？</h3>
+        <button id="dialog-close-x" class="kan-btn kan-btn-ghost kan-btn-icon kan-btn-sm" type="button" aria-label="閉じる" data-i18n-aria="btnClose">
+          <svg class="kan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="kan-dialog-body">
+        <p data-i18n="dialogBody">取り消すと、リンクを知っている人もファイルをダウンロードできなくなります。この操作は元に戻せません。</p>
+      </div>
+      <div class="kan-dialog-actions">
+        <button id="dialog-cancel" class="kan-btn kan-btn-secondary" type="button" data-i18n="btnCancel">キャンセル</button>
+        <button id="dialog-confirm" class="kan-btn kan-btn-danger-solid" type="button" data-i18n="btnConfirmRevoke">取り消す</button>
+      </div>
+    </dialog>
+
+    <!-- Floating Toast Region -->
+    <div class="kan-toast-region" aria-live="polite" aria-atomic="true">
+      <div id="toast" class="kan-toast" role="status" hidden></div>
+    </div>
+  </body>
+</html>

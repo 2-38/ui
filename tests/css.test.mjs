@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { buildBundle } from "../scripts/build-css.mjs";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const read = (rel) => readFileSync(resolve(root, rel), "utf8");
+
+test("css/kan-ui.css matches built output of tokens + base + components", () => {
+  assert.equal(read("css/kan-ui.css"), buildBundle());
+});
+
+test("package.json has zero runtime dependencies and valid CSS exports", () => {
+  const pkg = JSON.parse(read("package.json"));
+  assert.equal(pkg.dependencies, undefined);
+  for (const [, target] of Object.entries(pkg.exports)) {
+    assert.ok(existsSync(resolve(root, target)), `export target missing: ${target}`);
+  }
+});
+
+test("CSS sources contain zero external URLs, url(), @import, or @font-face", () => {
+  for (const file of [
+    "css/tokens.css",
+    "css/base.css",
+    "css/components.css",
+    "css/kan-ui.css",
+    "preview/preview.css",
+  ]) {
+    const stripped = read(file).replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(stripped, /\burl\s*\(/i, `${file} contains url()`);
+    assert.doesNotMatch(stripped, /@import\b/i, `${file} contains @import`);
+    assert.doesNotMatch(stripped, /@font-face\b/i, `${file} contains @font-face`);
+    assert.doesNotMatch(stripped, /https?:\/\//i, `${file} contains http(s)://`);
+  }
+});
+
+test("glossy components separate background-color from background-image", () => {
+  const components = read("css/components.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const cls of [".kan-btn-primary", ".kan-btn-danger-solid", ".kan-logo-tile", ".kan-drop-tile"]) {
+    const escaped = cls.replace(".", "\\.");
+    const match = components.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));
+    assert.ok(match, `Missing selector ${cls}`);
+    const body = match[1];
+    assert.match(body, /background-color\s*:/, `${cls} missing background-color`);
+    assert.match(body, /background-image\s*:\s*var\(--kan-gloss/, `${cls} missing gloss layer`);
+    assert.doesNotMatch(body, /(^|[;\s])background\s*:/, `${cls} must not use background shorthand`);
+  }
+});
+
+test("skills/kan-ui/SKILL.md and docs/design-system.md document core invariants", () => {
+  const skill = read("skills/kan-ui/SKILL.md");
+  assert.match(skill, /--kan-brand/);
+  assert.match(skill, /--kan-accent-fill/);
+  assert.match(skill, /require-trusted-types-for 'script'/);
+  assert.match(skill, /375px/);
+
+  const doc = read("docs/design-system.md");
+  assert.match(doc, /send\.2-38\.com/);
+  assert.match(doc, /giga-site\.com/);
+  assert.match(doc, /txt\.2-38\.com/);
+});

@@ -1,0 +1,49 @@
+{
+  "name": "@kandotrun/ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency CSS design system and agent UI skill for Kan Ninomiya web tools (giga-site / send style)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kandotrun/ui.git"
+  },
+  "homepage": "https://github.com/kandotrun/ui",
+  "bugs": {
+    "url": "https://github.com/kandotrun/ui/issues"
+  },
+  "style": "./css/kan-ui.css",
+  "exports": {
+    ".": "./css/kan-ui.css",
+    "./css/kan-ui.css": "./css/kan-ui.css",
+    "./css/tokens.css": "./css/tokens.css",
+    "./css/base.css": "./css/base.css",
+    "./css/components.css": "./css/components.css",
+    "./tokens.css": "./css/tokens.css",
+    "./base.css": "./css/base.css",
+    "./components.css": "./css/components.css",
+    "./skill": "./skills/kan-ui/SKILL.md"
+  },
+  "files": [
+    "css/",
+    "skills/",
+    "docs/",
+    "README.md",
+    "README.ja.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-css.mjs",
+    "check": "node scripts/check-css.mjs",
+    "preview": "node scripts/serve-preview.mjs",
+    "test:unit": "node --test tests/css.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run check && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

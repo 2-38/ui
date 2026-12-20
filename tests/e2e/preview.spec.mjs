@@ -1,0 +1,210 @@
+import { mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { expect, test } from "@playwright/test";
+
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const screenshotDir = resolve(root, "preview-screenshots");
+
+const VIEWPORTS = [
+  { name: "desktop-1280", width: 1280, height: 900 },
+  { name: "mobile-375", width: 375, height: 812 },
+];
+const LANGS = ["ja", "en"];
+const THEMES = ["light", "dark"];
+
+function attachStrictMonitors(page) {
+  const consoleErrors = [];
+  const pageErrors = [];
+  const cspViolations = [];
+
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      consoleErrors.push(msg.text());
+    }
+  });
+  page.on("pageerror", (err) => {
+    pageErrors.push(String(err));
+  });
+
+  page.addInitScript(() => {
+    window.__cspViolations = [];
+    document.addEventListener("securitypolicyviolation", (event) => {
+      window.__cspViolations.push({
+        directive: event.violatedDirective,
+        blockedURI: event.blockedURI,
+        sourceFile: event.sourceFile,
+      });
+    });
+  });
+
+  return {
+    async assertClean() {
+      const recorded = await page.evaluate(() => window.__cspViolations ?? []);
+      cspViolations.push(...recorded);
+      expect(consoleErrors, "Console errors must be empty").toEqual([]);
+      expect(pageErrors, "Page errors must be empty").toEqual([]);
+      expect(cspViolations, "CSP violations must be empty").toEqual([]);
+    },
+  };
+}
+
+test.describe("strict CSP headers & layout matrix (1280px/375px x JA/EN x Light/Dark)", () => {
+  for (const viewport of VIEWPORTS) {
+    for (const lang of LANGS) {
+      for (const theme of THEMES) {
+        test(`${viewport.name} / ${lang.toUpperCase()} / ${theme}`, async ({ page }) => {
+          const monitor = attachStrictMonitors(page);
+          await page.setViewportSize({ width: viewport.width, height: viewport.height });
+          await page.emulateMedia({ colorScheme: theme });
+
+          const response = await page.goto(`/?lang=${lang}&theme=${theme}`, {
+            waitUntil: "networkidle",
+          });
+          expect(response, "HTTP response exists").not.toBeNull();
+          expect(response.status()).toBe(200);
+
+          const csp = response.headers()["content-security-policy"] ?? "";
+          expect(csp).toContain("style-src 'self'");
+          expect(csp).toContain("script-src 'self'");
+          expect(csp).toContain("require-trusted-types-for 'script'");
+
+          // Verify language and theme applied cleanly
+          await expect(page.locator("html")).toHaveAttribute("lang", lang);
+          await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+          const expectedHero =
+            lang === "ja"
+              ? "やわらかな光沢、迷わない構造。"
+              : "Soft gloss, unmistakable structure.";
+          await expect(page.locator("#hero-title")).toHaveText(expectedHero);
+
+          // Verify Light vs Dark computed surface colors differ as expected
+          const bgColor = await page.evaluate(
+            () => getComputedStyle(document.body).backgroundColor,
+          );
+          if (theme === "light") {
+            expect(bgColor).toBe("rgb(245, 247, 252)");
+          } else {
+            expect(bgColor).toBe("rgb(11, 12, 16)");
+          }
+
+          // Verify zero horizontal overflow across the entire document
+          const overflow = await page.evaluate(() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            bodyScrollWidth: document.body.scrollWidth,
+          }));
+          expect(
+            overflow.scrollWidth,
+            `Horizontal overflow detected: scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}`,
+          ).toBeLessThanOrEqual(overflow.innerWidth);
+          expect(overflow.bodyScrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
+
+          // Capture representative screenshots when requested
+          if (process.env.CAPTURE_SCREENSHOTS === "1") {
+            const shouldCapture =
+              lang === "ja" ||
+              (viewport.name === "desktop-1280" && lang === "en");
+            if (shouldCapture) {
+              mkdirSync(screenshotDir, { recursive: true });
+              await page.screenshot({
+                path: resolve(screenshotDir, `${viewport.name}-${lang}-${theme}.png`),
+                fullPage: true,
+              });
+            }
+          }
+
+          await monitor.assertClean();
+        });
+      }
+    }
+  }
+});
+
+test.describe("interactive components under strict CSP & Trusted Types", () => {
+  test("language toggle, theme toggle, tabs, modal dialog, copy, progress, and mini-screens", async ({
+    page,
+  }) => {
+    const monitor = attachStrictMonitors(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/?lang=ja&theme=light", { waitUntil: "networkidle" });
+
+    // 1. Language toggle JA -> EN -> JA
+    await page.click("#lang-en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#lang-en")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#hero-title")).toHaveText("Soft gloss, unmistakable structure.");
+
+    await page.click("#lang-ja");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page.locator("#lang-ja")).toHaveAttribute("aria-pressed", "true");
+
+    // 2. Theme toggle Light -> Dark -> Light
+    await page.click("#theme-dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("#theme-dark")).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+      "rgb(11, 12, 16)",
+    );
+
+    await page.click("#theme-light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+    // 3. Tabs switch (click + keyboard)
+    await expect(page.locator("#cat-panel-drop")).toBeVisible();
+    await expect(page.locator("#cat-panel-note")).toBeHidden();
+    await page.click("#cat-tab-note");
+    await expect(page.locator("#cat-tab-note")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#cat-panel-note")).toBeVisible();
+    await expect(page.locator("#cat-panel-drop")).toBeHidden();
+
+    await page.locator("#cat-tab-note").press("ArrowLeft");
+    await expect(page.locator("#cat-tab-drop")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#cat-panel-drop")).toBeVisible();
+
+    // 4. Copy action & toast feedback
+    await page.click("#copy-url-btn");
+    await expect(page.locator("#copy-url-btn")).toHaveAttribute("data-copied", "true");
+    await expect(page.locator("#toast")).toBeVisible();
+
+    // 5. Progress bar interactive steps
+    await page.click('[data-progress-step="100"]');
+    await expect(page.locator("#progress-value-label")).toHaveText("100%");
+    await expect(page.locator("#demo-progress")).toHaveAttribute("value", "100");
+
+    // 6. Native confirmation <dialog> open, cancel, reopen, confirm
+    const dialog = page.locator("#confirm-dialog");
+    await page.click("#open-confirm-dialog");
+    await expect(dialog).toBeVisible();
+    await page.click("#dialog-cancel");
+    await expect(dialog).toBeHidden();
+
+    await page.click("#settings-revoke-btn");
+    await expect(dialog).toBeVisible();
+    await page.click("#dialog-confirm");
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#toast")).toBeVisible();
+
+    // 7. Mini-screen 1: Form submit reveals generated share link
+    await expect(page.locator("#mini-send-result")).toBeHidden();
+    await page.click("#mini-send-submit");
+    await expect(page.locator("#mini-send-result")).toBeVisible();
+
+    // 8. Mini-screen 2: Stream post appends under Trusted Types & filters cleanly
+    const initialCount = await page.locator("#stream-list .preview-stream-entry").count();
+    await page.fill("#stream-input", "Strict CSP stream verification entry");
+    await page.click("#stream-submit");
+    await expect(page.locator("#stream-list .preview-stream-entry")).toHaveCount(
+      initialCount + 1,
+    );
+    await expect(page.locator("#stream-list .preview-stream-entry").first()).toContainText(
+      "Strict CSP stream verification entry",
+    );
+
+    await page.click('[data-stream-filter="ready"]');
+    await expect(page.locator('#stream-list [data-entry-state="pending"]')).toBeHidden();
+
+    await monitor.assertClean();
+  });
+});

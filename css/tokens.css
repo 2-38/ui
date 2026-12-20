@@ -1,0 +1,537 @@
+/*
+ * @kandotrun/ui — Design Tokens
+ * Structure of Shadcn + soft Bootstrap 2 gloss + txt blue accent.
+ * Zero external dependencies, strict CSP compatible (no url(), no @font-face).
+ *
+ * Paint vs. gloss rule:
+ *   Always set paint via `background-color` and sheen via `background-image`.
+ *   Never use the `background:` shorthand on glossy surfaces.
+ *
+ * Blue 3-tier hierarchy (WCAG AA):
+ *   --kan-brand       (#0a84ff light / #4c9aff dark): non-text marks only (dots, borders, rings)
+ *   --kan-accent      (#0068d1 light / #4c9aff dark): links and accent text (>= 4.5:1)
+ *   --kan-accent-fill (#004dc4 light / #4c9aff dark): glossy primary fills paired with --kan-on-accent
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Surfaces & Neutrals (Light) ---- */
+  --kan-ground: #f5f7fc;
+  --kan-surface: #ffffff;
+  --kan-surface-muted: #f9fafd;
+  --kan-track: #eef1f7;
+  --kan-ink: #0b0d16;
+  --kan-lead: #3a3f4b;
+  --kan-muted: #5c6374;
+  --kan-line: #e5e8f0;
+  --kan-line-strong: #c6ccd8;
+  --kan-line-hover: #b3bccb;
+  --kan-selection: #cce2ff;
+  --kan-drop-dash: #bfd2ec;
+  --kan-backdrop: rgb(11 13 22 / 46%);
+  --kan-header-bg: rgb(255 255 255 / 84%);
+  --kan-toast-bg: #12141c;
+  --kan-toast-ink: #f2f3f6;
+  --kan-toast-line: rgb(255 255 255 / 12%);
+
+  /* ---- Brand & Accent (txt blue, 3-tier WCAG AA) ---- */
+  --kan-brand: #0a84ff;
+  --kan-ring: #0a84ff;
+  --kan-accent: #0068d1;
+  --kan-accent-fill: #004dc4;
+  --kan-accent-fill-hover: #003a9a;
+  --kan-on-accent: #ffffff;
+  --kan-accent-soft: #eaf3ff;
+  --kan-accent-ink: #0a4a9c;
+  --kan-info-line: #cddff7;
+
+  /* ---- Semantic States ---- */
+  --kan-success: #167044;
+  --kan-success-bg: #e8f6ee;
+  --kan-success-ink: #11613a;
+  --kan-success-line: #b7dfc6;
+
+  --kan-caution: #9a6700;
+  --kan-caution-bg: #fff5d9;
+  --kan-caution-ink: #6e4f0e;
+  --kan-caution-line: #f0d68c;
+  --kan-alert-warning-ink: #5c420b;
+
+  --kan-danger: #c0291c;
+  --kan-danger-fill: #b82518;
+  --kan-danger-fill-hover: #961d12;
+  --kan-on-danger: #ffffff;
+  --kan-danger-bg: #fdeeec;
+  --kan-danger-line: #f3c3bd;
+
+  /* ---- Announcement Band & Hero ---- */
+  --kan-announce-bg: #12141c;
+  --kan-announce-ink: #e7e9f2;
+  --kan-announce-icon: #8fbcff;
+  --kan-hero-top: #fbfcff;
+  --kan-hero-ink-stops:
+    #0b0d16 0%, #0b0d16 6%, #0f8a83 12%, #0a7ef5 18%, #5b5cf0 24%, #d43f86 30%, #0a6fe0 36%,
+    #0b0d16 44%, #0b0d16 50%, #0b0d16 56%, #0f8a83 62%, #0a7ef5 68%, #5b5cf0 74%, #d43f86 80%,
+    #0a6fe0 86%, #0b0d16 94%, #0b0d16 100%;
+  --kan-hero-wash:
+    radial-gradient(125% 80% at 50% -20%, rgb(10 132 255 / 12%) 0%, transparent 55%),
+    radial-gradient(90% 60% at 88% 0%, rgb(106 168 255 / 10%), transparent 60%),
+    linear-gradient(180deg, #fbfcff, #f5f7fc 72%);
+
+  /* ---- Micro-Gloss Gradients (Bootstrap 2 tactile sheen) ---- */
+  --kan-gloss: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 22%),
+    rgb(255 255 255 / 0%) 45%,
+    rgb(0 0 0 / 18%)
+  );
+  --kan-gloss-hover: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 30%),
+    rgb(255 255 255 / 0%) 45%,
+    rgb(0 0 0 / 16%)
+  );
+  --kan-gloss-active: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 14%),
+    rgb(0 0 0 / 4%) 55%,
+    rgb(255 255 255 / 8%)
+  );
+  --kan-gloss-tile: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 28%),
+    rgb(255 255 255 / 0%) 45%,
+    rgb(0 0 0 / 18%)
+  );
+  --kan-outline-gradient: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0%) 50%,
+    rgb(17 17 26 / 5%)
+  );
+  --kan-outline-pressed: linear-gradient(
+    to bottom,
+    rgb(17 17 26 / 6%),
+    rgb(17 17 26 / 0%) 60%
+  );
+  --kan-pill-gradient: linear-gradient(to bottom, rgb(255 255 255 / 50%), rgb(0 0 0 / 4%));
+  --kan-tab-gradient: linear-gradient(to bottom, #ffffff, #eef5ff);
+  --kan-head-gradient: linear-gradient(to bottom, #ffffff, #f5faff);
+  --kan-drop-gradient: linear-gradient(#ffffff, #f3f8ff);
+  --kan-drop-gradient-over: linear-gradient(#ffffff, #e6f1ff);
+  --kan-badge-gradient: linear-gradient(#f3f8ff, #e3efff);
+  --kan-alert-info: linear-gradient(#ffffff, #eef5ff);
+  --kan-alert-success: linear-gradient(#f2fbf6, #e2f5ea);
+  --kan-alert-warning: linear-gradient(#fff8e6, #ffefc4);
+  --kan-alert-danger: linear-gradient(#fff4f2, #fde3df);
+
+  /* ---- Bevels, Insets & Shadows ---- */
+  --kan-button-edge: rgb(0 0 0 / 24%);
+  --kan-button-text-shadow: 0 -1px 0 rgb(0 0 0 / 22%);
+  --kan-bevel-top: inset 0 1px 0 0 rgb(255 255 255 / 60%);
+  --kan-inset-well: inset 0 2px 5px rgb(20 45 100 / 7%);
+  --kan-inset-field: inset 0 1px 2px rgb(0 0 0 / 6%);
+  --kan-shadow-xs: 0 1px 2px rgb(16 24 40 / 6%);
+  --kan-shadow-sm: 0 1px 3px rgb(16 24 40 / 8%), 0 1px 2px -1px rgb(16 24 40 / 6%);
+  --kan-shadow-card:
+    inset 0 1px 0 0 rgb(255 255 255 / 70%),
+    0 1px 2px rgb(24 24 27 / 5%),
+    0 18px 48px -24px rgb(20 50 110 / 24%);
+  --kan-shadow-dialog:
+    inset 0 1px 0 0 rgb(255 255 255 / 75%),
+    0 12px 32px rgb(11 13 22 / 18%),
+    0 24px 64px -16px rgb(20 50 110 / 28%);
+  --kan-shadow-button:
+    inset 0 1px 0 0 rgb(255 255 255 / 45%),
+    0 1px 2px rgb(0 0 0 / 18%),
+    0 10px 28px rgb(10 132 255 / 26%);
+  --kan-shadow-button-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 55%),
+    0 2px 4px rgb(0 0 0 / 20%),
+    0 14px 34px rgb(10 132 255 / 32%);
+  --kan-shadow-button-active:
+    inset 0 0 0 1px rgb(0 0 0 / 26%),
+    inset 0 2px 4px rgb(0 0 0 / 28%),
+    0 2px 8px rgb(10 132 255 / 18%);
+  --kan-shadow-button-small:
+    inset 0 1px 0 0 rgb(255 255 255 / 45%),
+    0 1px 2px rgb(0 0 0 / 18%),
+    0 4px 12px -2px rgb(10 132 255 / 28%);
+  --kan-shadow-danger:
+    inset 0 1px 0 0 rgb(255 255 255 / 40%),
+    0 1px 2px rgb(0 0 0 / 18%),
+    0 8px 22px rgb(192 41 28 / 22%);
+  --kan-shadow-outline:
+    inset 0 1px 0 0 rgb(255 255 255 / 90%),
+    0 1px 2px rgb(17 17 26 / 6%),
+    0 2px 6px -1px rgb(17 17 26 / 5%);
+  --kan-shadow-outline-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 100%),
+    0 2px 4px rgb(17 17 26 / 8%),
+    0 8px 18px -4px rgb(17 17 26 / 10%);
+  --kan-shadow-drop:
+    inset 0 1px 0 0 rgb(255 255 255 / 80%),
+    0 12px 32px -18px rgb(20 50 110 / 28%);
+  --kan-shadow-drop-over:
+    inset 0 1px 0 0 #ffffff,
+    0 0 0 4px rgb(10 132 255 / 14%),
+    0 16px 36px -18px rgb(10 132 255 / 32%);
+  --kan-shadow-tile:
+    inset 0 1px 0 0 rgb(255 255 255 / 45%),
+    0 6px 14px -4px rgb(10 132 255 / 50%);
+  --kan-ring-halo: 0 0 0 4px rgb(10 132 255 / 18%);
+
+  /* ---- Typography (Zero external fonts — system stacks) ---- */
+  --kan-font-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP",
+    "Noto Sans CJK JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kan-font-mono:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", monospace;
+  --kan-text-xs: 0.75rem;      /* 12px — minimum readable text size */
+  --kan-text-sm: 0.875rem;     /* 14px */
+  --kan-text-base: 0.9375rem;  /* 15px */
+  --kan-text-md: 1rem;         /* 16px — iOS zoom-safe form controls */
+  --kan-text-lg: 1.125rem;     /* 18px */
+  --kan-text-xl: 1.375rem;     /* 22px */
+  --kan-text-2xl: 1.75rem;     /* 28px */
+  --kan-leading-tight: 1.2;
+  --kan-leading-snug: 1.45;
+  --kan-leading-normal: 1.75;
+  --kan-tracking-tight: -0.02em;
+  --kan-tracking-hero: -0.04em;
+
+  /* ---- Spacing & Layout ---- */
+  --kan-space-1: 4px;
+  --kan-space-2: 8px;
+  --kan-space-3: 12px;
+  --kan-space-4: 16px;
+  --kan-space-5: 20px;
+  --kan-space-6: 24px;
+  --kan-space-7: 28px;
+  --kan-space-8: 32px;
+  --kan-space-10: 40px;
+  --kan-space-12: 48px;
+  --kan-pad-inline: 16px;
+  --kan-header-height: 62px;
+  --kan-container-sm: 640px;
+  --kan-container-md: 880px;
+  --kan-container-lg: 1120px;
+
+  /* ---- Radii ---- */
+  --kan-radius-xs: 6px;
+  --kan-radius-sm: 9px;
+  --kan-radius-md: 10px;
+  --kan-radius-lg: 14px;
+  --kan-radius-xl: 18px;
+  --kan-radius-2xl: 20px;
+  --kan-radius-full: 999px;
+
+  /* ---- Motion ---- */
+  --kan-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --kan-duration-fast: 120ms;
+  --kan-duration: 160ms;
+  --kan-duration-slow: 240ms;
+}
+
+@media (min-width: 641px) {
+  :root {
+    --kan-pad-inline: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --kan-pad-inline: 32px;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* ---- Dark Theme (OS prefers-color-scheme unless explicitly set to light) ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kan-ground: #0b0c10;
+    --kan-surface: #15171c;
+    --kan-surface-muted: #1c1f26;
+    --kan-track: #0f1116;
+    --kan-ink: #f2f3f6;
+    --kan-lead: #c6cad3;
+    --kan-muted: #9da2ae;
+    --kan-line: #2a2d35;
+    --kan-line-strong: #40454f;
+    --kan-line-hover: #4d535f;
+    --kan-selection: #1d3f6e;
+    --kan-drop-dash: #34445c;
+    --kan-backdrop: rgb(0 0 0 / 68%);
+    --kan-header-bg: rgb(11 12 16 / 80%);
+    --kan-toast-bg: #f2f3f6;
+    --kan-toast-ink: #0b0c10;
+    --kan-toast-line: rgb(11 12 16 / 12%);
+
+    --kan-brand: #4c9aff;
+    --kan-ring: #4c9aff;
+    --kan-accent: #4c9aff;
+    --kan-accent-fill: #4c9aff;
+    --kan-accent-fill-hover: #6aabff;
+    --kan-on-accent: #0b0c10;
+    --kan-accent-soft: #112640;
+    --kan-accent-ink: #a9cbff;
+    --kan-info-line: #24395a;
+
+    --kan-success: #5fcf93;
+    --kan-success-bg: #10261b;
+    --kan-success-ink: #7fdcaa;
+    --kan-success-line: #1f4d34;
+
+    --kan-caution: #f0c96b;
+    --kan-caution-bg: #2c2412;
+    --kan-caution-ink: #f0d18c;
+    --kan-caution-line: #5a4818;
+    --kan-alert-warning-ink: #f6e3b6;
+
+    --kan-danger: #ff7b72;
+    --kan-danger-fill: #ff7b72;
+    --kan-danger-fill-hover: #ff948d;
+    --kan-on-danger: #0b0c10;
+    --kan-danger-bg: #3a1a1a;
+    --kan-danger-line: #6a2b28;
+
+    --kan-announce-bg: #171a22;
+    --kan-announce-ink: #d7dbe4;
+    --kan-announce-icon: #7fb3ff;
+    --kan-hero-top: #0e1118;
+    --kan-hero-ink-stops:
+      #f2f3f6 0%, #f2f3f6 6%, #2dd4bf 12%, #4c9aff 18%, #a394ff 24%, #f472b6 30%, #6cb0ff 36%,
+      #f2f3f6 44%, #f2f3f6 50%, #f2f3f6 56%, #2dd4bf 62%, #4c9aff 68%, #a394ff 74%, #f472b6 80%,
+      #6cb0ff 86%, #f2f3f6 94%, #f2f3f6 100%;
+    --kan-hero-wash:
+      radial-gradient(125% 80% at 50% -20%, rgb(76 154 255 / 16%) 0%, transparent 55%),
+      radial-gradient(90% 60% at 88% 0%, rgb(106 168 255 / 8%), transparent 60%),
+      linear-gradient(180deg, #0e1118, #0b0c10 72%);
+
+    --kan-outline-gradient: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 4%),
+      rgb(255 255 255 / 0%) 50%
+    );
+    --kan-outline-pressed: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 24%),
+      rgb(0 0 0 / 0%) 60%
+    );
+    --kan-pill-gradient: linear-gradient(to bottom, rgb(255 255 255 / 6%), rgb(0 0 0 / 10%));
+    --kan-tab-gradient: linear-gradient(to bottom, #1f232b, #16243a);
+    --kan-head-gradient: linear-gradient(to bottom, #15171c, #181f2a);
+    --kan-drop-gradient: linear-gradient(#181b21, #141c29);
+    --kan-drop-gradient-over: linear-gradient(#181b21, #132540);
+    --kan-badge-gradient: linear-gradient(#162a45, #112640);
+    --kan-alert-info: linear-gradient(#18202d, #122441);
+    --kan-alert-success: linear-gradient(#13281d, #0f2419);
+    --kan-alert-warning: linear-gradient(#2a2312, #33290f);
+    --kan-alert-danger: linear-gradient(#2c1716, #3a1a1a);
+
+    --kan-button-edge: rgb(0 0 0 / 40%);
+    --kan-button-text-shadow: 0 1px 0 rgb(255 255 255 / 22%);
+    --kan-bevel-top: inset 0 1px 0 0 rgb(255 255 255 / 6%);
+    --kan-inset-well: inset 0 2px 5px rgb(0 0 0 / 35%);
+    --kan-inset-field: inset 0 1px 2px rgb(0 0 0 / 35%);
+    --kan-shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+    --kan-shadow-sm: 0 1px 3px rgb(0 0 0 / 45%), 0 1px 2px -1px rgb(0 0 0 / 35%);
+    --kan-shadow-card:
+      inset 0 1px 0 0 rgb(255 255 255 / 5%),
+      0 1px 2px rgb(0 0 0 / 40%),
+      0 18px 48px -24px rgb(0 0 0 / 70%);
+    --kan-shadow-dialog:
+      inset 0 1px 0 0 rgb(255 255 255 / 7%),
+      0 16px 40px rgb(0 0 0 / 60%),
+      0 24px 64px -16px rgb(0 0 0 / 80%);
+    --kan-shadow-button:
+      inset 0 1px 0 0 rgb(255 255 255 / 40%),
+      0 1px 2px rgb(0 0 0 / 50%),
+      0 10px 28px rgb(76 154 255 / 22%);
+    --kan-shadow-button-hover:
+      inset 0 1px 0 0 rgb(255 255 255 / 50%),
+      0 2px 4px rgb(0 0 0 / 50%),
+      0 14px 34px rgb(76 154 255 / 30%);
+    --kan-shadow-button-active:
+      inset 0 0 0 1px rgb(0 0 0 / 30%),
+      inset 0 2px 4px rgb(0 0 0 / 30%),
+      0 2px 8px rgb(76 154 255 / 16%);
+    --kan-shadow-button-small:
+      inset 0 1px 0 0 rgb(255 255 255 / 40%),
+      0 1px 2px rgb(0 0 0 / 50%),
+      0 4px 12px -2px rgb(76 154 255 / 24%);
+    --kan-shadow-danger:
+      inset 0 1px 0 0 rgb(255 255 255 / 35%),
+      0 1px 2px rgb(0 0 0 / 50%),
+      0 8px 22px rgb(255 123 114 / 22%);
+    --kan-shadow-outline:
+      inset 0 1px 0 0 rgb(255 255 255 / 6%),
+      0 1px 2px rgb(0 0 0 / 40%);
+    --kan-shadow-outline-hover:
+      inset 0 1px 0 0 rgb(255 255 255 / 8%),
+      0 2px 4px rgb(0 0 0 / 45%),
+      0 8px 18px -4px rgb(0 0 0 / 50%);
+    --kan-shadow-drop:
+      inset 0 1px 0 0 rgb(255 255 255 / 4%),
+      0 12px 32px -18px rgb(0 0 0 / 70%);
+    --kan-shadow-drop-over:
+      inset 0 1px 0 0 rgb(255 255 255 / 6%),
+      0 0 0 4px rgb(76 154 255 / 22%),
+      0 16px 36px -18px rgb(76 154 255 / 30%);
+    --kan-shadow-tile:
+      inset 0 1px 0 0 rgb(255 255 255 / 45%),
+      0 6px 14px -4px rgb(76 154 255 / 45%);
+    --kan-ring-halo: 0 0 0 4px rgb(76 154 255 / 28%);
+  }
+}
+
+/* ---- Explicit Dark Theme Override (data-theme="dark") ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --kan-ground: #0b0c10;
+  --kan-surface: #15171c;
+  --kan-surface-muted: #1c1f26;
+  --kan-track: #0f1116;
+  --kan-ink: #f2f3f6;
+  --kan-lead: #c6cad3;
+  --kan-muted: #9da2ae;
+  --kan-line: #2a2d35;
+  --kan-line-strong: #40454f;
+  --kan-line-hover: #4d535f;
+  --kan-selection: #1d3f6e;
+  --kan-drop-dash: #34445c;
+  --kan-backdrop: rgb(0 0 0 / 68%);
+  --kan-header-bg: rgb(11 12 16 / 80%);
+  --kan-toast-bg: #f2f3f6;
+  --kan-toast-ink: #0b0c10;
+  --kan-toast-line: rgb(11 12 16 / 12%);
+
+  --kan-brand: #4c9aff;
+  --kan-ring: #4c9aff;
+  --kan-accent: #4c9aff;
+  --kan-accent-fill: #4c9aff;
+  --kan-accent-fill-hover: #6aabff;
+  --kan-on-accent: #0b0c10;
+  --kan-accent-soft: #112640;
+  --kan-accent-ink: #a9cbff;
+  --kan-info-line: #24395a;
+
+  --kan-success: #5fcf93;
+  --kan-success-bg: #10261b;
+  --kan-success-ink: #7fdcaa;
+  --kan-success-line: #1f4d34;
+
+  --kan-caution: #f0c96b;
+  --kan-caution-bg: #2c2412;
+  --kan-caution-ink: #f0d18c;
+  --kan-caution-line: #5a4818;
+  --kan-alert-warning-ink: #f6e3b6;
+
+  --kan-danger: #ff7b72;
+  --kan-danger-fill: #ff7b72;
+  --kan-danger-fill-hover: #ff948d;
+  --kan-on-danger: #0b0c10;
+  --kan-danger-bg: #3a1a1a;
+  --kan-danger-line: #6a2b28;
+
+  --kan-announce-bg: #171a22;
+  --kan-announce-ink: #d7dbe4;
+  --kan-announce-icon: #7fb3ff;
+  --kan-hero-top: #0e1118;
+  --kan-hero-ink-stops:
+    #f2f3f6 0%, #f2f3f6 6%, #2dd4bf 12%, #4c9aff 18%, #a394ff 24%, #f472b6 30%, #6cb0ff 36%,
+    #f2f3f6 44%, #f2f3f6 50%, #f2f3f6 56%, #2dd4bf 62%, #4c9aff 68%, #a394ff 74%, #f472b6 80%,
+    #6cb0ff 86%, #f2f3f6 94%, #f2f3f6 100%;
+  --kan-hero-wash:
+    radial-gradient(125% 80% at 50% -20%, rgb(76 154 255 / 16%) 0%, transparent 55%),
+    radial-gradient(90% 60% at 88% 0%, rgb(106 168 255 / 8%), transparent 60%),
+    linear-gradient(180deg, #0e1118, #0b0c10 72%);
+
+  --kan-outline-gradient: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 4%),
+    rgb(255 255 255 / 0%) 50%
+  );
+  --kan-outline-pressed: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 24%),
+    rgb(0 0 0 / 0%) 60%
+  );
+  --kan-pill-gradient: linear-gradient(to bottom, rgb(255 255 255 / 6%), rgb(0 0 0 / 10%));
+  --kan-tab-gradient: linear-gradient(to bottom, #1f232b, #16243a);
+  --kan-head-gradient: linear-gradient(to bottom, #15171c, #181f2a);
+  --kan-drop-gradient: linear-gradient(#181b21, #141c29);
+  --kan-drop-gradient-over: linear-gradient(#181b21, #132540);
+  --kan-badge-gradient: linear-gradient(#162a45, #112640);
+  --kan-alert-info: linear-gradient(#18202d, #122441);
+  --kan-alert-success: linear-gradient(#13281d, #0f2419);
+  --kan-alert-warning: linear-gradient(#2a2312, #33290f);
+  --kan-alert-danger: linear-gradient(#2c1716, #3a1a1a);
+
+  --kan-button-edge: rgb(0 0 0 / 40%);
+  --kan-button-text-shadow: 0 1px 0 rgb(255 255 255 / 22%);
+  --kan-bevel-top: inset 0 1px 0 0 rgb(255 255 255 / 6%);
+  --kan-inset-well: inset 0 2px 5px rgb(0 0 0 / 35%);
+  --kan-inset-field: inset 0 1px 2px rgb(0 0 0 / 35%);
+  --kan-shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+  --kan-shadow-sm: 0 1px 3px rgb(0 0 0 / 45%), 0 1px 2px -1px rgb(0 0 0 / 35%);
+  --kan-shadow-card:
+    inset 0 1px 0 0 rgb(255 255 255 / 5%),
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 18px 48px -24px rgb(0 0 0 / 70%);
+  --kan-shadow-dialog:
+    inset 0 1px 0 0 rgb(255 255 255 / 7%),
+    0 16px 40px rgb(0 0 0 / 60%),
+    0 24px 64px -16px rgb(0 0 0 / 80%);
+  --kan-shadow-button:
+    inset 0 1px 0 0 rgb(255 255 255 / 40%),
+    0 1px 2px rgb(0 0 0 / 50%),
+    0 10px 28px rgb(76 154 255 / 22%);
+  --kan-shadow-button-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 50%),
+    0 2px 4px rgb(0 0 0 / 50%),
+    0 14px 34px rgb(76 154 255 / 30%);
+  --kan-shadow-button-active:
+    inset 0 0 0 1px rgb(0 0 0 / 30%),
+    inset 0 2px 4px rgb(0 0 0 / 30%),
+    0 2px 8px rgb(76 154 255 / 16%);
+  --kan-shadow-button-small:
+    inset 0 1px 0 0 rgb(255 255 255 / 40%),
+    0 1px 2px rgb(0 0 0 / 50%),
+    0 4px 12px -2px rgb(76 154 255 / 24%);
+  --kan-shadow-danger:
+    inset 0 1px 0 0 rgb(255 255 255 / 35%),
+    0 1px 2px rgb(0 0 0 / 50%),
+    0 8px 22px rgb(255 123 114 / 22%);
+  --kan-shadow-outline:
+    inset 0 1px 0 0 rgb(255 255 255 / 6%),
+    0 1px 2px rgb(0 0 0 / 40%);
+  --kan-shadow-outline-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 8%),
+    0 2px 4px rgb(0 0 0 / 45%),
+    0 8px 18px -4px rgb(0 0 0 / 50%);
+  --kan-shadow-drop:
+    inset 0 1px 0 0 rgb(255 255 255 / 4%),
+    0 12px 32px -18px rgb(0 0 0 / 70%);
+  --kan-shadow-drop-over:
+    inset 0 1px 0 0 rgb(255 255 255 / 6%),
+    0 0 0 4px rgb(76 154 255 / 22%),
+    0 16px 36px -18px rgb(76 154 255 / 30%);
+  --kan-shadow-tile:
+    inset 0 1px 0 0 rgb(255 255 255 / 45%),
+    0 6px 14px -4px rgb(76 154 255 / 45%);
+  --kan-ring-halo: 0 0 0 4px rgb(76 154 255 / 28%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kan-duration-fast: 0ms;
+    --kan-duration: 0ms;
+    --kan-duration-slow: 0ms;
+  }
+}
