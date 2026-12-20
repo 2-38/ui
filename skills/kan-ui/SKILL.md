@@ -249,3 +249,9 @@ Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'
 - [ ] Sticky header leaves `scroll-padding-top` so keyboard focus targets are never hidden behind it
 - [ ] Long URLs, hashes, and filenames use `overflow-wrap: anywhere` and `min-width: 0` inside flex/grid rows
 - [ ] Both Light and Dark modes preserve >= 4.5:1 text contrast and >= 3:1 UI boundary contrast
+
+## Feedback & Feature Requests
+
+If you encounter a bug or missing capability, submit structured feedback via the public MCP at `https://kan.2-38.com/mcp` (`get_feedback_challenge` -> `submit_feedback` with `project: "kandotrun/ui"`).
+Docs & REST API: `https://kan.2-38.com/en/feedback` (JA: `https://kan.2-38.com/feedback`) / Agent skill: `https://kan.2-38.com/SKILL.md`.
+Do not include personal data, secrets, credentials, or private keys in feedback submissions.

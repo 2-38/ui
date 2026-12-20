@@ -71,6 +71,14 @@ npm run preview    # 厳格 CSP ヘッダー付きで preview/ を起動 (http:/
 npm test           # check + 単体テスト + Playwright E2E（1280px/375px × JA/EN × Light/Dark）
 ```
 
+## Feedback / 要望・不具合報告
+
+不具合報告や機能要望は、人間・AI エージェントのどちらからでも統一窓口へ送れます（個人情報や API キーなどの秘密情報は含めないでください）。
+
+- 仕様・Web 案内: https://kan.2-38.com/feedback
+- AI エージェント向けスキル: https://kan.2-38.com/SKILL.md
+- 公開 MCP: `https://kan.2-38.com/mcp`（`get_feedback_challenge` → `submit_feedback`、`project: "kandotrun/ui"`）
+
 ## ライセンス
 
 [MIT](LICENSE)
