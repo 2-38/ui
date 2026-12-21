@@ -53,7 +53,84 @@ function extractHexTokens(block) {
   return map;
 }
 
-// 1. Bundle freshness check
+function splitCssValueTokens(value) {
+  const tokens = [];
+  let current = "";
+  let parenDepth = 0;
+  let quote = "";
+
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (quote) {
+      current += ch;
+      if (ch === "\\" && i + 1 < value.length) {
+        current += value[++i];
+      } else if (ch === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === "(") {
+      parenDepth++;
+      current += ch;
+      continue;
+    }
+    if (ch === ")" && parenDepth > 0) {
+      parenDepth--;
+      current += ch;
+      continue;
+    }
+    if (parenDepth === 0 && /\s/.test(ch)) {
+      if (current) {
+        tokens.push(current);
+        current = "";
+      }
+      continue;
+    }
+    current += ch;
+  }
+  if (current) tokens.push(current);
+  return tokens;
+}
+
+function isZeroCssLength(token) {
+  return /^(?:0+(?:\.0+)?|\.0+)(?:[a-z%]+)?$/i.test(token);
+}
+
+export function hasSuppressedOutline(body) {
+  for (const decl of body.split(";")) {
+    const colon = decl.indexOf(":");
+    if (colon === -1) continue;
+    const prop = decl.slice(0, colon).trim().toLowerCase();
+    if (prop !== "outline" && prop !== "outline-style" && prop !== "outline-width") continue;
+    const rawValue = decl
+      .slice(colon + 1)
+      .replace(/!\s*important\b/gi, "")
+      .trim()
+      .toLowerCase();
+    if (!rawValue) continue;
+    const tokens = splitCssValueTokens(rawValue);
+    if (prop === "outline") {
+      if (tokens.some((tok) => tok === "none" || isZeroCssLength(tok))) {
+        return true;
+      }
+    } else if (prop === "outline-style") {
+      if (tokens.includes("none")) return true;
+    } else if (prop === "outline-width") {
+      if (tokens.some((tok) => isZeroCssLength(tok))) return true;
+    }
+  }
+  return false;
+}
+
+export function runChecks() {
+  errors.length = 0;
+  // 1. Bundle freshness check
 const expectedBundle = buildBundle();
 const actualBundle = readText("css/kan-ui.css");
 if (actualBundle !== expectedBundle) {
@@ -111,12 +188,17 @@ for (const file of cssFiles) {
     errors.push(`${file}: forbidden external http(s):// URL found in CSS`);
   }
 
-  // Glossy layer protection: never mix background shorthand with background-image gloss
+  // Glossy layer protection & forced-colors focus-visible outline preservation
   for (const blockMatch of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
     const selector = blockMatch[1].trim();
     const body = blockMatch[2];
     if (/background-image\s*:\s*var\(--kan-gloss/.test(body) && /(^|[;\s])background\s*:/.test(body)) {
       errors.push(`${file}: glossy rule (${selector}) uses 'background:' shorthand instead of 'background-color:'`);
+    }
+    if (/:focus-visible\b/.test(selector) && hasSuppressedOutline(body)) {
+      errors.push(
+        `${file}: focus-visible rule (${selector}) suppresses outline with 'none'/'0' (breaks forced-colors; use 'outline: 2px solid transparent')`,
+      );
     }
   }
 }
@@ -218,14 +300,19 @@ if (existsSync(resolve(root, "preview/preview.js"))) {
   }
 }
 
-if (errors.length > 0) {
-  console.error("Design system checks failed:");
-  for (const err of errors) {
-    console.error(`  - ${err}`);
+  if (errors.length > 0) {
+    console.error("Design system checks failed:");
+    for (const err of errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
   }
-  process.exit(1);
+
+  console.log(
+    `Design system checks passed (${definedVars.size} tokens verified, bundle fresh, strict CSP & WCAG AA contrast OK).`,
+  );
 }
 
-console.log(
-  `Design system checks passed (${definedVars.size} tokens verified, bundle fresh, strict CSP & WCAG AA contrast OK).`,
-);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runChecks();
+}

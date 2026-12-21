@@ -1510,7 +1510,8 @@ main[tabindex="-1"]:focus {
 .kan-input:focus-visible,
 .kan-textarea:focus-visible,
 .kan-select:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--kan-brand);
   box-shadow: var(--kan-inset-field), var(--kan-ring-halo);
 }
@@ -1646,7 +1647,8 @@ main[tabindex="-1"]:focus {
 }
 
 .kan-switch:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: var(--kan-inset-well), var(--kan-ring-halo);
 }
 
@@ -2157,7 +2159,8 @@ main[tabindex="-1"]:focus {
 }
 
 .kan-copy-input:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--kan-brand);
   box-shadow: var(--kan-inset-field), var(--kan-ring-halo);
 }
@@ -2330,6 +2333,38 @@ main[tabindex="-1"]:focus {
 @media (forced-colors: active) {
   .kan-hero-title.kan-hero-shimmer {
     -webkit-text-fill-color: CanvasText;
+  }
+
+  .kan-input:focus-visible,
+  .kan-textarea:focus-visible,
+  .kan-select:focus-visible,
+  .kan-switch:focus-visible,
+  .kan-copy-input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .kan-switch {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+
+  .kan-switch::before {
+    background-color: CanvasText;
+    background-image: none;
+    border-color: CanvasText;
+  }
+
+  .kan-switch:checked {
+    background-color: Highlight;
+    background-image: none;
+    border-color: Highlight;
+  }
+
+  .kan-switch:checked::before {
+    background-color: HighlightText;
+    border-color: HighlightText;
   }
 
   .kan-tab[aria-selected="true"],

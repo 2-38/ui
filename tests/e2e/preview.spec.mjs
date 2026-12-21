@@ -207,4 +207,70 @@ test.describe("interactive components under strict CSP & Trusted Types", () => {
 
     await monitor.assertClean();
   });
+
+  test("preserves keyboard focus outlines and switch state under forced-colors (high contrast)", async ({
+    page,
+  }) => {
+    const monitor = attachStrictMonitors(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto("/?lang=en&theme=light", { waitUntil: "networkidle" });
+
+    for (const selector of [
+      "#demo-title",
+      "#demo-select",
+      "#demo-switch",
+      "#copy-share-url",
+      "#stream-input",
+    ]) {
+      const locator = page.locator(selector);
+      await locator.focus();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Shift+Tab");
+      const state = await locator.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          focusVisible: el.matches(":focus-visible"),
+          outlineStyle: cs.outlineStyle,
+          outlineWidth: cs.outlineWidth,
+        };
+      });
+      expect(state.focusVisible, `${selector} should match :focus-visible`).toBe(true);
+      expect(state.outlineStyle, `${selector} outline must remain visible in forced-colors`).not.toBe("none");
+      expect(Number.parseFloat(state.outlineWidth), `${selector} outline width must be >= 2px`).toBeGreaterThanOrEqual(2);
+    }
+
+    const demoSwitch = page.locator("#demo-switch");
+    const readSwitchColors = () =>
+      demoSwitch.evaluate((el) => {
+        const track = getComputedStyle(el);
+        const thumb = getComputedStyle(el, "::before");
+        return {
+          checked: el.checked,
+          trackBg: track.backgroundColor,
+          thumbBg: thumb.backgroundColor,
+        };
+      });
+
+    const checkedColors = await readSwitchColors();
+    expect(checkedColors.checked).toBe(true);
+    expect(
+      checkedColors.trackBg,
+      "Checked switch thumb must contrast with track in forced-colors",
+    ).not.toBe(checkedColors.thumbBg);
+
+    await demoSwitch.click();
+    await expect
+      .poll(async () => {
+        const uncheckedColors = await readSwitchColors();
+        return (
+          uncheckedColors.checked === false &&
+          uncheckedColors.trackBg !== checkedColors.trackBg &&
+          uncheckedColors.trackBg !== uncheckedColors.thumbBg
+        );
+      })
+      .toBe(true);
+
+    await monitor.assertClean();
+  });
 });
