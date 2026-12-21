@@ -111,12 +111,17 @@ for (const file of cssFiles) {
     errors.push(`${file}: forbidden external http(s):// URL found in CSS`);
   }
 
-  // Glossy layer protection: never mix background shorthand with background-image gloss
+  // Glossy layer protection & forced-colors focus-visible outline preservation
   for (const blockMatch of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
     const selector = blockMatch[1].trim();
     const body = blockMatch[2];
     if (/background-image\s*:\s*var\(--kan-gloss/.test(body) && /(^|[;\s])background\s*:/.test(body)) {
       errors.push(`${file}: glossy rule (${selector}) uses 'background:' shorthand instead of 'background-color:'`);
+    }
+    if (/:focus-visible\b/.test(selector) && /(^|[;\s])outline\s*:\s*(none|0(?:px)?)\b/i.test(body)) {
+      errors.push(
+        `${file}: focus-visible rule (${selector}) suppresses outline with 'none'/'0' (breaks forced-colors; use 'outline: 2px solid transparent')`,
+      );
     }
   }
 }

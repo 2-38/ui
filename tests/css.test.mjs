@@ -61,3 +61,22 @@ test("skills/kan-ui/SKILL.md and docs/design-system.md document core invariants"
   assert.match(doc, /giga-site\.com/);
   assert.match(doc, /txt\.2-38\.com/);
 });
+
+test("focus-visible rules preserve forced-colors outlines and switch has forced-colors states", () => {
+  const components = read("css/components.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const blockMatch of components.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
+    const selector = blockMatch[1].trim();
+    const body = blockMatch[2];
+    if (/:focus-visible\b/.test(selector)) {
+      assert.doesNotMatch(
+        body,
+        /(^|[;\s])outline\s*:\s*(none|0(?:px)?)\b/i,
+        `${selector} must preserve a forced-colors-visible outline`,
+      );
+    }
+  }
+  const forcedMatch = components.match(/@media\s*\(forced-colors:\s*active\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(forcedMatch, "Missing @media (forced-colors: active) block");
+  assert.match(forcedMatch[1], /\.kan-switch:checked\b/, "forced-colors block must style .kan-switch:checked");
+  assert.match(forcedMatch[1], /\.kan-switch:checked::before\b/, "forced-colors block must style .kan-switch:checked::before");
+});
