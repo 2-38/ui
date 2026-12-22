@@ -273,4 +273,66 @@ test.describe("interactive components under strict CSP & Trusted Types", () => {
 
     await monitor.assertClean();
   });
+
+  test("keeps kan-dialog header and actions reachable while scrolling overflowing body on short viewports", async ({
+    page,
+  }) => {
+    const monitor = attachStrictMonitors(page);
+    await page.setViewportSize({ width: 375, height: 320 });
+    await page.goto("/?lang=en&theme=light", { waitUntil: "networkidle" });
+
+    const dialog = page.locator("#confirm-dialog");
+    await expect(dialog).toBeHidden();
+    expect(await dialog.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+
+    await page.click("#open-confirm-dialog");
+    await expect(dialog).toBeVisible();
+
+    await page.evaluate(() => {
+      const body = document.querySelector("#confirm-dialog .kan-dialog-body");
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("p");
+        p.textContent = `Detail line ${i + 1}: additional verification information for this destructive action.`;
+        body.appendChild(p);
+      }
+    });
+
+    const metrics = await page.evaluate(() => {
+      const dlg = document.getElementById("confirm-dialog");
+      const head = dlg.querySelector(".kan-dialog-head");
+      const body = dlg.querySelector(".kan-dialog-body");
+      const confirm = document.getElementById("dialog-confirm");
+      const cancel = document.getElementById("dialog-cancel");
+      const dr = dlg.getBoundingClientRect();
+      const hr = head.getBoundingClientRect();
+      const cr = confirm.getBoundingClientRect();
+      const xr = cancel.getBoundingClientRect();
+      body.scrollTop = 120;
+      return {
+        viewportH: window.innerHeight,
+        dialogTop: dr.top,
+        dialogBottom: dr.bottom,
+        headTop: hr.top,
+        confirmBottom: cr.bottom,
+        cancelBottom: xr.bottom,
+        bodyOverflowY: getComputedStyle(body).overflowY,
+        bodyScrollHeight: body.scrollHeight,
+        bodyClientHeight: body.clientHeight,
+        bodyScrollTop: body.scrollTop,
+      };
+    });
+
+    expect(metrics.dialogTop).toBeGreaterThanOrEqual(0);
+    expect(metrics.dialogBottom).toBeLessThanOrEqual(metrics.viewportH);
+    expect(metrics.headTop).toBeGreaterThanOrEqual(metrics.dialogTop);
+    expect(metrics.confirmBottom).toBeLessThanOrEqual(metrics.dialogBottom);
+    expect(metrics.cancelBottom).toBeLessThanOrEqual(metrics.dialogBottom);
+    expect(metrics.bodyOverflowY).toBe("auto");
+    expect(metrics.bodyScrollHeight).toBeGreaterThan(metrics.bodyClientHeight);
+    expect(metrics.bodyScrollTop).toBeGreaterThan(0);
+
+    await page.click("#dialog-confirm");
+    await expect(dialog).toBeHidden();
+    await monitor.assertClean();
+  });
 });
