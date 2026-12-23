@@ -140,3 +140,12 @@ test("kan-dialog bounds height to viewport, gates flex layout on [open], and scr
   assert.ok(actionsMatch, "Missing .kan-dialog-actions rule");
   assert.match(actionsMatch[1], /flex-shrink\s*:\s*0/);
 });
+
+test("footer links keep a 24px minimum target height (WCAG 2.5.8)", () => {
+  const components = read("css/components.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const linkMatch = components.match(/\.kan-footer-links a\s*\{([^}]+)\}/);
+  assert.ok(linkMatch, "Missing .kan-footer-links a rule");
+  assert.match(linkMatch[1], /display\s*:\s*inline-flex/);
+  assert.match(linkMatch[1], /align-items\s*:\s*center/);
+  assert.match(linkMatch[1], /min-height\s*:\s*24px/);
+});

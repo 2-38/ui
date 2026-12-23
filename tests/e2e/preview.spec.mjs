@@ -335,4 +335,26 @@ test.describe("interactive components under strict CSP & Trusted Types", () => {
     await expect(dialog).toBeHidden();
     await monitor.assertClean();
   });
+
+  test("keeps footer links at or above the WCAG 2.5.8 24px minimum target size", async ({ page }) => {
+    const monitor = attachStrictMonitors(page);
+    for (const width of [1280, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/?lang=en&theme=light", { waitUntil: "networkidle" });
+
+      const sizes = await page.evaluate(() =>
+        [...document.querySelectorAll(".kan-footer-links a")].map((a) => {
+          const r = a.getBoundingClientRect();
+          return { text: a.textContent.trim(), width: r.width, height: r.height };
+        }),
+      );
+
+      expect(sizes.length).toBeGreaterThan(0);
+      for (const size of sizes) {
+        expect(size.width, `${size.text} width at ${width}px`).toBeGreaterThanOrEqual(24);
+        expect(size.height, `${size.text} height at ${width}px`).toBeGreaterThanOrEqual(24);
+      }
+    }
+    await monitor.assertClean();
+  });
 });
