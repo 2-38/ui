@@ -2081,6 +2081,8 @@ main[tabindex="-1"]:focus {
 .kan-dialog {
   width: min(480px, calc(100vw - 32px));
   max-width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
   overflow: hidden;
@@ -2091,6 +2093,18 @@ main[tabindex="-1"]:focus {
   box-shadow: var(--kan-shadow-dialog);
 }
 
+.kan-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.kan-dialog > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .kan-dialog::backdrop {
   background-color: var(--kan-backdrop);
   -webkit-backdrop-filter: blur(4px);
@@ -2099,6 +2113,7 @@ main[tabindex="-1"]:focus {
 
 .kan-dialog-head {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: var(--kan-space-3);
@@ -2117,6 +2132,10 @@ main[tabindex="-1"]:focus {
 .kan-dialog-body {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: var(--kan-space-3);
   padding: var(--kan-space-5) var(--kan-space-6);
   font-size: var(--kan-text-sm);
@@ -2125,6 +2144,7 @@ main[tabindex="-1"]:focus {
 
 .kan-dialog-actions {
   display: flex;
+  flex-shrink: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--kan-space-2);

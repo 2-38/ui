@@ -108,3 +108,35 @@ test("focus-visible rules preserve forced-colors outlines and switch has forced-
   assert.match(forcedMatch[1], /\.kan-switch:checked\b/, "forced-colors block must style .kan-switch:checked");
   assert.match(forcedMatch[1], /\.kan-switch:checked::before\b/, "forced-colors block must style .kan-switch:checked::before");
 });
+
+test("kan-dialog bounds height to viewport, gates flex layout on [open], and scrolls body", () => {
+  const components = read("css/components.css").replace(/\/\*[\s\S]*?\*\//g, "");
+
+  const dialogMatch = components.match(/\.kan-dialog\s*\{([^}]+)\}/);
+  assert.ok(dialogMatch, "Missing .kan-dialog rule");
+  assert.match(dialogMatch[1], /max-height\s*:\s*calc\(100dvh\s*-\s*32px\)/);
+  assert.doesNotMatch(
+    dialogMatch[1],
+    /\bdisplay\s*:/,
+    ".kan-dialog must not set display unconditionally (would reveal closed <dialog>)",
+  );
+
+  const openDialogMatch = components.match(/\.kan-dialog\[open\]\s*\{([^}]+)\}/);
+  assert.ok(openDialogMatch, "Missing .kan-dialog[open] rule");
+  assert.match(openDialogMatch[1], /display\s*:\s*flex/);
+  assert.match(openDialogMatch[1], /flex-direction\s*:\s*column/);
+
+  const headMatch = components.match(/\.kan-dialog-head\s*\{([^}]+)\}/);
+  assert.ok(headMatch, "Missing .kan-dialog-head rule");
+  assert.match(headMatch[1], /flex-shrink\s*:\s*0/);
+
+  const bodyMatch = components.match(/\.kan-dialog-body\s*\{([^}]+)\}/);
+  assert.ok(bodyMatch, "Missing .kan-dialog-body rule");
+  assert.match(bodyMatch[1], /min-height\s*:\s*0/);
+  assert.match(bodyMatch[1], /overflow-y\s*:\s*auto/);
+  assert.match(bodyMatch[1], /overscroll-behavior\s*:\s*contain/);
+
+  const actionsMatch = components.match(/\.kan-dialog-actions\s*\{([^}]+)\}/);
+  assert.ok(actionsMatch, "Missing .kan-dialog-actions rule");
+  assert.match(actionsMatch[1], /flex-shrink\s*:\s*0/);
+});
